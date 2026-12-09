@@ -165,6 +165,8 @@ To download your data, the tool needs proof that you're logged into Interactive 
 
 This is the screen that opens in your browser when you start the app. To open it again another day, just double-click the start file again (`Start.command` on Mac, `Start.bat` on Windows).
 
+The app only accepts connections from this computer (it listens on `127.0.0.1`), so other devices on your Wi-Fi or home network can't open it.
+
 ```bash
 streamlit run ui.py
 ```
