@@ -8,3 +8,7 @@ font = "sans serif"
 linkColor = "#0f766e"
 codeBackgroundColor = "#f1f5f9"
 borderColor = "#e2e8f0"
+
+[server]
+# Only answer on this computer, so nobody else on the network can reach the token page.
+address = "127.0.0.1"

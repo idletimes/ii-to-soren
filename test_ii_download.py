@@ -860,3 +860,17 @@ class TestPushIgnoresCashBalancesJson:
         ii_download.push_to_cgt({"cgt": {"api_url": "http://soren", "api_key": "k"}})
 
         assert uploads == [("cash_2026-10-21.csv", "valuations", "2026-10-21")]
+
+
+# ---------------------------------------------------------------------------
+# Streamlit config: UI must only listen on this computer
+# ---------------------------------------------------------------------------
+
+class TestStreamlitConfig:
+    def test_streamlit_server_listens_on_localhost_only(self):
+        import tomllib
+        cfg_path = Path(__file__).parent / ".streamlit" / "config.toml"
+        with cfg_path.open("rb") as f:
+            cfg = tomllib.load(f)
+        assert cfg["server"]["address"] == "127.0.0.1"
+        assert "theme" in cfg
